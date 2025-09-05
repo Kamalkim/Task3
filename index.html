@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <div id="app"></div>
+    <script>
+      const product = {
+        id: 101,
+        name: "Ball Pen",
+        price: 50,
+        inStock: true,
+        discountPercent: 10,
+        finalPrice() {
+          const d = (this.price * (this.discountPercent || 0)) / 100;
+          return this.price - d;
+        }
+      };
+
+      document.getElementById("app").textContent =
+        `${product.name} — Rs. ${product.price} (Final: Rs. ${product.finalPrice()})`;
+    </script>
+  </body>
+</html>
